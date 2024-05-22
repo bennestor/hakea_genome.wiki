@@ -142,7 +142,7 @@ L 40-143
 
 17mer estimated size is 683,001,275 bp 
 
-Will use 21mer as it is recommended by tutorials/documentation, it will normalise less, and it is closer to the genome size of a previous "H. prostrata" short-read genome assembly. 
+Will use 21mer as it is recommended by tutorials/documentation, it will normalise less, and it is closer to the genome size of a previous ''H. prostrata'' short-read genome assembly. 
 
 
 4. Genomescope v1.0 
