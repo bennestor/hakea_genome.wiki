@@ -24,7 +24,7 @@ The native southwest Australian plant species ''Hakea prostrata'' (Proteaceae) i
 
 == Materials == 
 
-=== Proj Dir === 
+=== Project Directory === 
 
 /scratch/pawsey0149/bnestor/2021_06_17_Genome for genome assembly and annotation 
 
@@ -56,8 +56,6 @@ NGS Analysis Results/bnestor/raw_data/illumina/illumina_R1.fastq.gz/illumina_R2.
 |- 
 
 | 'Hakea RNAseq 15 wild-growing leaf libraries' || NGS Analysis Results/bnestor/raw_data/rnaseq || 434 million 
-
- 
 
 |} 
 
