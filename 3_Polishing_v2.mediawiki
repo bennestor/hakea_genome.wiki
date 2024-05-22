@@ -89,7 +89,7 @@ C:98.9%[S:90.5%,D:8.4%],F:0.6%,M:0.5%,n:1614
    
    
    #I also tried PurgeHaplotigs with align_cov 70% (default), 80%, 85%, 95%, but 90% had the best BUSCO score
-PurgeHaplotigs historgram: ![repolished_purgehaplotigs_histogram](https://github.com/bennestor/hakea_genome/assets/7893322/90ee5bff-eee8-48d7-aaaa-8eb1e34f2932)
+PurgeHaplotigs historgram: https://github.com/bennestor/hakea_genome/assets/7893322/90ee5bff-eee8-48d7-aaaa-8eb1e34f2932
 
 curated_90.fasta:
 {| class="wikitable" 
