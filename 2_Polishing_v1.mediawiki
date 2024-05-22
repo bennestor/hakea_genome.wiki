@@ -97,7 +97,7 @@ C:96.4%[S:90.3%,D:6.1%],F:2.2%,M:1.4%,n:1614
 
 6. Get embryophyta taxids 
    #Installed entrez-direct through conda
-
+   
    #Get species tax ids for Embryophyta lineage
    get_species_taxids.sh -n Embryophyta #gives 3193 
    get_species_taxids.sh -t 3193 > embryophyta.taxids 
@@ -113,10 +113,10 @@ C:96.4%[S:90.3%,D:6.1%],F:2.2%,M:1.4%,n:1614
    
    #Cat all blast output together
    cat *.blast > necat_polished.blast #1003 sequences 
-
+   
    #Find sequences where top hit is Embryophyta 
    cat necat_polished.blast | grep -Fw -f ../embryophyta.taxids | cut -f1 | sort -u > necat_polished_emb.blast #1003 sequences 
-
+   
    #Filter to Embryophyta sequences
    seqkit grep -i -f 7b_blastn_out/necat_polished_emb.blast necat_polished.fasta -o necat_polished_emb.fasta 
 
