@@ -1,7 +1,7 @@
 == Polishing genome_v1 == 
- 
+
 I originally polished the assembly following the pipeline for a cherry tree NECAT assembly by Wang 2020 [[https://www.nature.com/articles/s41438-020-00343-8]]. The methods for this are listed below. However I later went back and repolished the genome after discovering several regions were incorrectly polished and had resulted in poor gene prediction. 
- 
+
 '''1. Polish necat.fasta (renamed polished_contigs.fasta) with medaka'''
 
 1. Install Medaka v1.4.3 with conda 
@@ -22,7 +22,7 @@ BUSCO Embryophyta score:
 C:98.4%[S:91.1%,D:7.3%],F:0.9%,M:0.7%,n:1614 
 
 
- 
+
 '''2. Polish with NextPolish''' 
 
 1. Install NextPolish v1.3.1 as singularity image in 0_programs
@@ -47,7 +47,7 @@ genome.nextpolish.fasta:
 BUSCO Embryophyta score: 
 C:98.7%[S:90.6%,D:8.1%],F:0.7%,M:0.6%,n:1614 
 
- 
+
 '''3. Purgehaplotigs to remove heterozygous sequences (alleles)'''
 
 1. Install PurgeHaplotigs https://bitbucket.org/mroachawri/purge_haplotigs/src/master/ 
@@ -55,15 +55,15 @@ C:98.7%[S:90.6%,D:8.1%],F:0.7%,M:0.6%,n:1614
 2. Run purgehaplotigs 
    #Map nanopore reads to genome assembly: 3_PurgeHap_map.sh on magnus (24,24h) took 2h  
    minimap2 -t 24 -ax map-ont necat.fasta ../0_raw_reads/nanopore/nanopore.fastq --secondary=no | samtools sort -m 2G -o aligned.bam -T tmp.ali
-
+   
    #Make coverage graph: 4_PurgeHap_cov.sh on magnus (24,2h) took 30min
    purge_haplotigs hist -b 3_PurgeHap_map_out/aligned.bam -g necat.fasta -threads 24
-
+   
 low = 10, midpoint = 62, high = 140 
 
    #Analyse contig coverages. Default -j and -s are 80: 5_PurgeHap_contig.sh on magnus (24,24h) took 5s
    purge_haplotigs cov -i ../4_PurgeHap_cov_out/aligned.bam.gencov -l 10 -m 62 -h 140 -o coverage_stats.csv
-
+   
    #Purge contigs: 6_PurgeHap_purge.sh on magnus (24,24h) took 35min 
    purge_haplotigs purge -g ../necat.fasta -c ../5_PurgeHap_contig_out/coverage_stats.csv -t 24 -dotplots -b ../3_PurgeHap_map_out/aligned.bam
    #Nine suspect contigs in dotplots. I can't really tell if they are haplotigs or not so I will leave them.
@@ -79,7 +79,7 @@ curated.fasta:
 BUSCO Embryophyta Score:
 C:96.4%[S:90.3%,D:6.1%],F:2.2%,M:1.4%,n:1614 
 
- 
+
 '''4. Remove non-embryophyta sequences from necat_polished.fasta (renamed curated.fasta)'''
 
 1. Separate fasta file into sub files with 100 sequences 
