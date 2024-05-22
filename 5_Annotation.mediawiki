@@ -129,7 +129,7 @@ C:97.5%[S:90.1%,D:7.4%],F:1.5%,M:1.0%,n:1614
 '''BLASTP for functional annotations'''
    #Install blast v2.13.0+ by conda 
    #Using SwissProt database in /group/data/blastdb_update/blast-2022-11-01/db on zeus 
-
+   
    #Run BLASTP with SwissProt database: 2_swissprot.conf on zeus took ~2h
    BLASTDB="/group/data/blastdb_update/blast-2022-11-01/db"
    blastp -db swissprot -max_target_seqs 1 -max_hsps 1 -outfmt "6 qseqid evalue stitle" -num_threads 28 -query ../7_gemoma_out/gemoma_gaf.fa -out gemoma_gaf_swissprot.blast
