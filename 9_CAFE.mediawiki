@@ -3,11 +3,10 @@ This analysis was done using the genome_v1 sequence of ''H. prostrata''
 
 
 '''Install'''
-
+   
    #Conda install cafe v5.0.0
    #module load gcc/4.9.3
    #module swap PrgEnv-cray/5.2.82 PrgEnv-gnu/5.2.82
-   
 
 '''Prepare input files for CAFE from Orthofinder'''
 
