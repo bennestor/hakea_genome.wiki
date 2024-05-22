@@ -25,10 +25,9 @@ Scaffolding statistics:
 | 873 || 665843562 || 312 || 46469189
 |}
 
-== Align Hakea and Telopea pseudomolecules ==
+=== Align Hakea and Telopea pseudomolecules ===
 This analysis was done using the genome_v1 sequence of ''Hakea prostrata''
 
-=== Map Hakea ragtag pseudomolecules to Telopea ===
 '''Conda installations'''
    #minimap2 (v2.22-r1101)
    #LASTZ v1.02
