@@ -1,0 +1,58 @@
+== Genome RNA annotations ==
+
+These analyses were done using the genome_v1 sequence of ''H. prostrata'' (named hakea_chr_v2.fa). I may repeat them on the genome_v2 sequence later on if needed.
+
+'''Identify tRNA using tRNAscan'''
+   #Install tRNAScan-SE-2.0 by conda
+   
+   #Run tRNAscan: 1_trnascan.sh on magnus (6h) took 1h 
+   tRNAscan-SE -o trnascan.out ../../hakea_chr_v2.fa
+   #1718 tRNA-like sequences
+
+'''Identify non-coding RNA using Infernal'''
+   #Install Infernal v1.1.4 by conda
+   
+   #Install RFam and CM databases from source [https://docs.rfam.org/en/latest/genome-annotation.html]
+   
+   #Compress and index Rfam 
+   cmpress Rfam.cm
+   
+   #Annotate Rfam RNAs: 2_infernal.sh on zeus highmemq (16,120G,96h) took 12h 
+    cmscan -Z 1421.300042 --cpu 16 --cut_ga --rfam --nohmmonly --tblout rfam-hakea.tblout --fmt 2 --clanin Rfam.clanin Rfam.cm ../../hakea_chr_v2.fa
+   
+   #Get deoverlapped hits 
+   grep -v " = " rfam-hakea.tblout > rfam-hakea.deoverlapped.tblout 
+   
+   #List types of rRNA 
+   cat rfam-hakea.deoverlapped.tblout | grep -v "^#" | sed -r 's/[0-9]+ +(\S+).+/\1/' | sort | uniq -c > rfam-hakea.deoverlapped.txt 
+   #154 types of rRNA  
+
+
+== Genome_v2 quality checking ==
+
+'''Illumina read mapping to genome sequence'''
+   #Install minimap2 (v2.24-r1122) by conda
+   
+   #Map Illumina reads: 1_illumina.sh on zeus highmemq took 8h 
+      #Map reads
+      minimap2 -t 16 -ax sr ragtag_mask.fa /scratch/pawsey0149/bnestor/2021_06_17_Genome/1_QC/1_trim_illumina_out/illumina_R1_trim.fastq /scratch/pawsey0149/bnestor/2021_06_17_Genome/1_QC/1_trim_illumina_out/illumina_R2_trim.fastq > 1_illumina_out/illumina.sam
+      #Calculate mapping rate
+      samtools flagstat -@ 16 1_illumina_out/illumina.sam > 1_illumina_out/illumina.flagstat
+      #98.69% mapping rate 
+
+'''RNAseq read mapping to genome sequence'''
+   #Install hisat2 (v2.2.1) by conda
+   
+   #Build reference 
+   hisat2-build -p 28 ../ragtag_mask.fa ragtag_mask_idx 
+   
+   #Map reads with hisat2: 2_hisat.conf took < 15 min
+      #Main command for .conf file
+      export RD="/scratch/pawsey0149/bnestor/2021_03_17_Transcriptome/3-cleaning/2_trim_out" && hisat2 -x ragtag_mask_idx/ragtag_mask_idx --threads 4
+      #Optional commands for multiple arguments to run in parallel. Note, hydroponics root, cluster root, and mature leaf libraries are unstranded (default in hisat2) while wild-growing leaf libraries are reverse (RF) stranded
+      -1 $RD/CR0_R1_justCor_val_1.fq.gz -2 $RD/CR0_R2_justCor_val_2.fq.gz -S 2_hisat_out/CR0.sam
+      …
+      --rna-strandness RF -1 $RD/WL15_R1_justCor_val_1.fq.gz -2 $RD/WL15_R2_justCor_val_2.fq.gz -S 2_hisat_out/WL15.sam
+    
+   #Calculate mapping rate statistics 
+   for file in *.sam; do samtools flagstat -@ 16 $file > $file.flagstat; done 
