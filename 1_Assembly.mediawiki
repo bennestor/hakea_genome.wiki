@@ -6,8 +6,8 @@
 *Flye with raw nanopore reads 
 *Mini-asm with raw nanopore reads 
 *NECAT with raw nanopore reads - the best one based on N50, BUSCO, and relative genome size. 
- 
- 
+
+
 '''2. NECAT assembly with uncorrected reads (does own correction)''' 
 
 1. Install and test NECAT v0.0.1 update 20200803 
